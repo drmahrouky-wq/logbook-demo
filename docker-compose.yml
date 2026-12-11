@@ -1,0 +1,85 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: kasralainy_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-kasralainy_elogbook}
+      POSTGRES_USER: ${POSTGRES_USER:-kasralainy_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kasralainy_secure_db_pass_2026}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-kasralainy_app} -d ${POSTGRES_DB:-kasralainy_elogbook}"
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: kasralainy_backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      BACKEND_PORT: ${BACKEND_PORT:-4000}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-kasralainy_elogbook}
+      POSTGRES_USER: ${POSTGRES_USER:-kasralainy_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kasralainy_secure_db_pass_2026}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-kasralainy-elogbook-jwt-secret-replace-in-production}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-12h}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+      TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-1}
+      REDACT_HOSPITAL_TICKETS: ${REDACT_HOSPITAL_TICKETS:-false}
+      AUTO_MIGRATE: ${AUTO_MIGRATE:-true}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+      DEMO_USER_PASSWORD: ${DEMO_USER_PASSWORD:-Kasralainy2026!}
+      PACKS_DIR: /app/packs
+    volumes:
+      - ./packs:/app/packs
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4000/api/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: kasralainy_frontend
+    restart: unless-stopped
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: kasralainy_nginx
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_started
+    ports:
+      - "${BIND_ADDRESS:-0.0.0.0}:${APP_PORT:-8080}:80"
+
+volumes:
+  postgres_data:

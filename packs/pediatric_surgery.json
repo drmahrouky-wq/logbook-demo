@@ -1,0 +1,45 @@
+{
+  "specialty_id": "pediatric_surgery",
+  "specialty_name": "Pediatric Surgery",
+  "competency_levels": [
+    { "code": "O", "label": "Observed" },
+    { "code": "A", "label": "Assisted" },
+    { "code": "S", "label": "Operated under supervision" },
+    { "code": "I", "label": "Operated independently" }
+  ],
+  "templates": {
+    "pediatric_hernia": {
+      "steps": [
+        { "id": 1, "label": "Preoperative clinical review" },
+        { "id": 2, "label": "Positioning and skin marking" },
+        { "id": 3, "label": "Skin crease incision" },
+        { "id": 4, "label": "Scarpa fascia opening" },
+        { "id": 5, "label": "Inguinal canal exposure" },
+        { "id": 6, "label": "Cord structure identification" },
+        { "id": 7, "label": "Hernial sac dissection" },
+        { "id": 8, "label": "Sac content reduction" },
+        { "id": 9, "label": "High sac ligation" },
+        { "id": 10, "label": "Testicular position check" },
+        { "id": 11, "label": "Hemostasis and wound closure" }
+      ],
+      "difficulties_and_complications": [
+        "None (routine anatomy and course)",
+        "Extremely thin or friable sac",
+        "Incarcerated or strangulated bowel",
+        "Sliding hernia",
+        "Associated undescended testis or hydrocele",
+        "Recurrent hernia with scarred field",
+        "Vas deferens or testicular vessel injury"
+      ]
+    }
+  },
+  "procedures": [
+    {
+      "id": "infant_inguinal_herniotomy",
+      "name": "Infant Inguinal Herniotomy",
+      "category": "Inguinoscrotal",
+      "template": "pediatric_hernia",
+      "active_steps": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    }
+  ]
+}

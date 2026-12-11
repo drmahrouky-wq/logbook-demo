@@ -1,0 +1,99 @@
+{
+  "specialty_id": "vascular_surgery",
+  "specialty_name": "Vascular and Endovascular Surgery",
+  "competency_levels": [
+    { "code": "O", "label": "Observed" },
+    { "code": "A", "label": "Assisted" },
+    { "code": "S", "label": "Operated under supervision" },
+    { "code": "I", "label": "Operated independently" }
+  ],
+  "templates": {
+    "open_vascular": {
+      "steps": [
+        { "id": 1, "label": "Preoperative planning" },
+        { "id": 2, "label": "Proximal arterial exposure" },
+        { "id": 3, "label": "Distal arterial exposure" },
+        { "id": 4, "label": "Vein harvesting" },
+        { "id": 5, "label": "Graft tunneling" },
+        { "id": 6, "label": "Arteriotomy and clot/plaque clearance" },
+        { "id": 7, "label": "Proximal anastomosis" },
+        { "id": 8, "label": "Distal anastomosis" },
+        { "id": 9, "label": "Perfusion check and hemostasis" },
+        { "id": 10, "label": "Wound closure" }
+      ],
+      "difficulties_and_complications": [
+        "None (routine anatomy and course)",
+        "Anatomical anomaly",
+        "Hostile or scarred field",
+        "Severe arterial calcification",
+        "Inadequate or small vein conduit",
+        "Intraoperative thrombosis or distal embolization",
+        "Significant venous or arterial bleeding",
+        "On-table anastomotic or graft revision",
+        "Unplanned fasciotomy or adjunct procedure"
+      ]
+    },
+    "endovascular": {
+      "steps": [
+        { "id": 1, "label": "Preoperative imaging review" },
+        { "id": 2, "label": "Ultrasound-guided puncture" },
+        { "id": 3, "label": "Sheath and wire placement" },
+        { "id": 4, "label": "Diagnostic angiography" },
+        { "id": 5, "label": "Selective catheterization" },
+        { "id": 6, "label": "Lesion crossing" },
+        { "id": 7, "label": "Balloon angioplasty" },
+        { "id": 8, "label": "Stent deployment" },
+        { "id": 9, "label": "Completion angiography" },
+        { "id": 10, "label": "Access site closure" }
+      ],
+      "difficulties_and_complications": [
+        "None (routine access and course)",
+        "Calcified or scarred access",
+        "Tortuous aorto-iliac anatomy",
+        "Flush or heavily calcified CTO",
+        "Subintimal re-entry difficulty",
+        "Retrograde pedal access required",
+        "Flow-limiting dissection or perforation",
+        "Distal embolization or acute thrombosis",
+        "Access site hematoma or pseudoaneurysm"
+      ]
+    }
+  },
+  "procedures": [
+    {
+      "id": "fem_pop_bypass",
+      "name": "Femoropopliteal Bypass",
+      "category": "Open Lower Extremity",
+      "template": "open_vascular",
+      "active_steps": [1, 2, 3, 4, 5, 7, 8, 9, 10]
+    },
+    {
+      "id": "saphenous_interposition",
+      "name": "Saphenous Vein Interposition Graft",
+      "category": "Open Trauma / Reconstruction",
+      "template": "open_vascular",
+      "active_steps": [1, 2, 3, 4, 7, 8, 9, 10]
+    },
+    {
+      "id": "femoral_embolectomy",
+      "name": "Femoral Embolectomy",
+      "category": "Open Emergency",
+      "template": "open_vascular",
+      "active_steps": [1, 2, 6, 7, 9, 10]
+    },
+    {
+      "id": "sfa_stenting",
+      "name": "SFA Stenting",
+      "category": "Endovascular Peripheral",
+      "template": "endovascular",
+      "active_steps": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    },
+    {
+      "id": "tibial_angioplasty",
+      "name": "Tibial Angioplasty",
+      "category": "Endovascular Peripheral",
+      "template": "endovascular",
+      "active_steps": [1, 2, 3, 4, 5, 6, 7, 9, 10]
+    }
+  ]
+}
